@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Teachers Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .success {
+            color: #10b981;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🗑️ Clear Teachers Data</h1>
+        <p>This will delete all existing teachers from the database.</p>
+        <button onclick="clearTeachers()">Clear All Teachers</button>
+        <p class="success" id="success">✅ All teachers deleted successfully!</p>
+    </div>
+
+    <script>
+        function clearTeachers() {
+            // Clear teachers from LocalStorage
+            localStorage.removeItem('teachers');
+
+            // Show success message
+            document.getElementById('success').style.display = 'block';
+
+            // Log to console
+            console.log('All teachers deleted successfully!');
+
+            // Alert user
+            alert('All teachers have been deleted!\n\nYou can now close this page and add new teachers in the Settings tab.');
+        }
+    </script>
+</body>
+
+</html>

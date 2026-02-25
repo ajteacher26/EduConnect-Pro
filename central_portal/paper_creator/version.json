@@ -1,0 +1,38 @@
+{
+    "version": "1.4.0",
+    "last_updated": "2026-02-24T06:38:00+05:00",
+    "previous_version": "1.3.0",
+    "changes": [
+        "Implemented Floating Rich Text Toolbar for paper preview with support for Bold, Italic, Underline, and Aboveline",
+        "Synchronized Math Editor with preview toolbar allowing professional equation editing in all fields",
+        "Global Bold Styling: Forced all question statements and MCQ options to display in bold for better clarity",
+        "Refined Table Borders: Simplified MCQ grid and row borders to achieve a clean, single-line look",
+        "Enhanced Shuffling: Fixed logic to preserve sequential part numbering ((i), (ii), etc.) while randomizing content",
+        "Streamlined UX: Removed Urdu toggle from preview toolbar to focus on professional formatting tools"
+    ],
+    "history": [
+        {
+            "version": "1.3.0",
+            "date": "2026-02-24T04:56:00+05:00",
+            "changes": [
+                "Fixed Version A display for all preview routes (Manual, Auto, Scratch)",
+                "Implemented strict Vertical Label Alignment for School, Class, and Marks starting points",
+                "Synchronized paper header styles and alignment across all generation workflows",
+                "Ensured Version badge black background is preserved during physical printing",
+                "Optimized Version badge spacing and positioning closer to School Name"
+            ]
+        },
+        {
+            "version": "1.2.0",
+            "date": "2026-02-24T04:38:00+05:00",
+            "changes": [
+                "Implemented MCQ Shuffling with Versions A-D",
+                "Added Objective/Subjective categories for automated shuffling identification",
+                "Enhanced printed paper header with strict vertical alignment for School, Class, and Marks",
+                "Moved project version display to sidebar below logo",
+                "Refined Version badge size and positioning in paper header",
+                "Fixed version display issue in Question Bank navigation flow"
+            ]
+        }
+    ]
+}

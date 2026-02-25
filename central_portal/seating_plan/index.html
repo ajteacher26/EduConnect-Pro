@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Seating Plan Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for Premium Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel Parsing (Local) -->
+    <script src="xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation & Branding -->
+    <div
+        style="position: fixed; top: 15px; left: 15px; z-index: 10000; display: flex; flex-direction: column; gap: 8px;">
+        <!-- Home Button -->
+        <a href="../index.html"
+            style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: #1e293b; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.9rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); transition: all 0.2s;">
+            <span style="font-size: 1.1rem;">🏠</span> Home
+        </a>
+        <!-- App Title Badge -->
+        <div
+            style="padding: 6px 14px; background: #1e293b; color: #ffffff; border-radius: 8px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.8rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: fit-content; letter-spacing: 0.02em;">
+            Seating Planner App
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar"
+            style="padding-top: 110px; display: flex; flex-direction: column; justify-content: space-between;">
+            <nav style="flex: 1;">
+                <button class="nav-btn active" data-target="section-setup">
+                    <span class="icon">⚙️</span> Setup
+                </button>
+                <button class="nav-btn" data-target="section-invigilators">
+                    <span class="icon">👥</span> Invigilators
+                </button>
+                <button class="nav-btn" data-target="section-rooms">
+                    <span class="icon">🏫</span> Rooms
+                </button>
+                <button class="nav-btn" data-target="section-students">
+                    <span class="icon">🎓</span> Students
+                </button>
+                <button class="nav-btn generator-btn" data-target="section-generate">
+                    <span class="icon">✨</span> Generate
+                </button>
+                <button class="nav-btn" data-target="section-inventory">
+                    <span class="icon">📝</span> Inventory
+                </button>
+            </nav>
+
+            <!-- Ad Slot: Sidebar (Vertical) -->
+            <div class="ad-slot sidebar-ad"
+                style="margin: 15px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 10px; border: 1px dashed rgba(255,255,255,0.2); text-align: center; color: rgba(255,255,255,0.5); font-size: 0.7rem;">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
+                    data-ad-slot="xxxxxxxxxx" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <span style="display: block; margin-top: 5px;">Vertical Ad Block</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Ad Slot: Wide Header Banner -->
+            <div class="ad-slot header-banner"
+                style="margin-bottom: 25px; width: 100%; min-height: 80px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
+                    data-ad-slot="xxxxxxxxxx" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+                <div style="color: #94a3b8; font-size: 0.75rem;">Premium Banner Area (Responsive)</div>
+            </div>
+
+            <!-- Section: Setup -->
+            <section id="section-setup" class="content-section active">
+                <header>
+                    <h1>Exam Configuration</h1>
+                    <p>Set the details for the upcoming examination.</p>
+                </header>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>General Details</h3>
+                        <form id="exam-config-form">
+                            <div class="form-group">
+                                <label>Center Name</label>
+                                <input type="text" id="center-name" placeholder="e.g. City High School">
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" id="subject-name" placeholder="e.g. Mathematics">
+                            </div>
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>Date</label>
+                                    <input type="date" id="exam-date">
+                                </div>
+                                <div class="form-group">
+                                    <label>Day</label>
+                                    <input type="text" id="exam-day" readonly placeholder="Auto-filled">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>Session</label>
+                                    <select id="exam-session">
+                                        <option value="Morning">Morning</option>
+                                        <option value="Evening">Evening</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Time</label>
+                                    <input type="time" id="exam-time">
+                                </div>
+                            </div>
+                            <button type="button" id="save-config-btn" class="primary-btn">Save Configuration</button>
+                        </form>
+                    </div>
+
+                    <!-- Data Portability Card -->
+                    <div class="card">
+                        <h3>Data Management</h3>
+                        <div style="display: flex; gap: 12px; margin-top: 15px; flex-wrap: wrap;">
+                            <button id="export-config-btn" class="primary-btn"
+                                style="background: var(--secondary-color); color: white; padding: 10px 18px; display: flex; align-items: center; gap: 8px;">
+                                <span>📤</span> Export Setup
+                            </button>
+                            <input type="file" id="import-config-input" accept=".json" hidden>
+                            <button id="import-config-btn" class="primary-btn"
+                                style="background: var(--secondary-color); color: white; padding: 10px 18px; display: flex; align-items: center; gap: 8px;">
+                                <span>📥</span> Import Setup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Invigilators -->
+            <section id="section-invigilators" class="content-section">
+                <header>
+                    <h1>Invigilator Management</h1>
+                    <p>Manage invigilators available for assignment.</p>
+                </header>
+                <div class="card-grid">
+                    <div class="card wide">
+                        <div class="form-group">
+                            <label>Manage Invigilators</label>
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="new-invigilator-name" placeholder="Enter Full Name..."
+                                    style="flex:1;">
+                                <button id="add-invigilator-btn" class="primary-btn">Add</button>
+                            </div>
+                            <button onclick="resetInvigilatorDuties()" class="danger-btn"
+                                style="width:100%; font-size: 0.8em; padding: 5px;">Reset All Duty Counts</button>
+                            <ul id="invigilator-list" class="styled-list">
+                                <!-- Invigilators will be injected here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Rooms -->
+            <section id="section-rooms" class="content-section">
+                <header>
+                    <h1>Room Allocation</h1>
+                    <p>Configure rooms and assign invigilators.</p>
+                </header>
+                <div class="card wide dashboard-card" style="margin-bottom: 25px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3>📊 Duty Analysis Dashboard</h3>
+                        <button onclick="resetInvigilatorDuties()" class="secondary-btn" style="font-size: 0.8rem;">🔄
+                            Reset Distribution</button>
+                    </div>
+                    <div id="duty-summary-table-container" style="overflow-x: auto;">
+                        <!-- Duty summary table injected here -->
+                    </div>
+                </div>
+
+                <div class="controls-bar">
+                    <button id="add-room-btn" class="primary-btn add-btn">🏡 Add Room</button>
+                    <button id="clear-rooms-btn" class="danger-btn">Clear All Rooms</button>
+                </div>
+                <div id="rooms-container" class="rooms-grid">
+                    <!-- Room cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Section: Inventory (V5.2) -->
+            <section id="section-inventory" class="content-section">
+                <header>
+                    <h1>Answer Sheet Records</h1>
+                    <p>Track incoming stock bundles and manage daily usage.</p>
+                </header>
+                <div class="card-grid" style="margin-top: 5px; margin-bottom: 25px;">
+                    <!-- Stock Card (Multi-Bundle V5.2) -->
+                    <div class="card wide">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3>📥 Incoming Stock Bundles</h3>
+                            <button id="add-bundle-btn" class="primary-btn add-btn" style="font-size: 0.8rem;">+ Add
+                                Bundle</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="usage-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f8fafc; text-align: left;">
+                                        <th style="padding: 10px;">Bundle Name/No.</th>
+                                        <th style="padding: 10px;">Serial From</th>
+                                        <th style="padding: 10px;">Serial To</th>
+                                        <th style="padding: 10px;">Count</th>
+                                        <th style="padding: 10px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bundle-list-body">
+                                    <!-- Bundle rows injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div
+                            style="margin-top: 15px; font-weight: bold; padding-top: 10px; border-top: 1px solid #e2e8f0; color: var(--primary-color);">
+                            Total Stock Available: <span id="inv-total-stock">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card full-width" style="margin-bottom: 25px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>📝 Usage & Attendance Journal</h3>
+                        <button id="add-manual-record-btn" class="secondary-btn" style="font-size: 0.8rem;">+ Add Manual
+                            Record</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table id="inventory-journal-table" class="usage-table"
+                            style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f1f5f9; text-align: left;">
+                                    <th style="padding: 12px;">Date</th>
+                                    <th style="padding: 12px;">Session</th>
+                                    <th style="padding: 12px;">Present</th>
+                                    <th style="padding: 12px;">Serial From</th>
+                                    <th style="padding: 12px;">Serial To</th>
+                                    <th style="padding: 12px;">Torn Sheets</th>
+                                    <th style="padding: 12px;">Missed Sheets</th>
+                                    <th style="padding: 12px;">Balance</th>
+                                    <th style="padding: 12px; width: 120px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-journal-body">
+                                <!-- Records injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Balance Card (V5.8 Side-by-Side) -->
+                <div class="card wide">
+                    <h3>📊 Inventory Summary</h3>
+                    <div class="stat-grid"
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px;">
+                        <div class="stat-item"
+                            style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+                            <div style="font-size: 0.85em; color: var(--text-muted); font-weight: 500;">Used by Students
+                            </div>
+                            <div id="stat-total-used"
+                                style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">0</div>
+                        </div>
+                        <div class="stat-item"
+                            style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+                            <div style="font-size: 0.85em; color: var(--text-muted); font-weight: 500;">Torn/Missed
+                                Sheets</div>
+                            <div id="stat-total-lost" style="font-size: 1.5rem; font-weight: bold; color: #ef4444;">
+                                0</div>
+                        </div>
+                        <div class="stat-item"
+                            style="background: #f0fdf4; padding: 15px; border-radius: 12px; border: 2px solid #22c55e; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+                            <div style="font-size: 0.85em; color: #166534; font-weight: bold;">Current Balance</div>
+                            <div id="stat-balance" style="font-size: 1.8rem; font-weight: bold; color: #15803d;">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Students -->
+            <section id="section-students" class="content-section">
+                <header>
+                    <h1>Student Data</h1>
+                    <p>Import roll numbers via Excel or Paste.</p>
+                </header>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Paste Roll Numbers</h3>
+                        <textarea id="paste-area"
+                            placeholder="Paste roll numbers here (one per line or comma separated)"></textarea>
+                        <button id="process-paste-btn" class="primary-btn process-btn"
+                            style="width: 100%; margin-top: 15px;">🚀 Process Pasted Data</button>
+                    </div>
+                    <div class="card">
+                        <h3>Upload File</h3>
+                        <div class="upload-zone" id="drop-zone">
+                            <p>Drag & Drop Excel/CSV file here or</p>
+                            <input type="file" id="file-upload" accept=".xlsx, .xls, .csv" hidden>
+                            <button id="browse-btn" class="primary-btn">Browse Files</button>
+                        </div>
+                        <p id="file-info" class="hint-text">No file selected</p>
+                    </div>
+                </div>
+                <div class="card full-width">
+                    <h3>Loaded Students: <span id="student-count">0</span></h3>
+                    <div class="student-preview" id="student-preview-list">
+                        <!-- Preview of parsed roll numbers -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Generate -->
+            <section id="section-generate" class="content-section">
+                <header>
+                    <h1>Generate Plan</h1>
+                    <p>Review and print the final seating arrangement.</p>
+                </header>
+                <div class="controls-bar" style="flex-wrap: wrap; gap: 15px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.9em; margin-bottom: 5px;">Starting Room</label>
+                        <select id="starting-room-select" style="padding: 8px; border-radius: 8px;">
+                            <option value="0">Default (Room 1)</option>
+                        </select>
+                    </div>
+                    <button id="generate-btn" class="primary-btn process-btn" style="padding: 1rem 2.5rem;">⚙️ Generate
+                        Seating Plan</button>
+                    <button id="print-btn" class="primary-btn print-action-btn" disabled>🖨️ Print / Save PDF</button>
+                </div>
+                <div id="seating-plan-output" class="seating-output">
+                    <!-- Final seating plan tables will appear here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../auth.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

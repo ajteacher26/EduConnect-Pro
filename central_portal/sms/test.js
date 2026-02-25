@@ -1,0 +1,1 @@
+var fs = require('fs'); var c = fs.readFileSync('i:/google folder/school_management_system/js/modules/teachers.js', 'utf8'); var l=0; for(var i=0; i<c.length; i++){ if(c[i]=='{') l++; if(c[i]=='}') l--; if(l<0) console.log('Neg at '+i); } console.log(l);  

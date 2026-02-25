@@ -1,0 +1,680 @@
+:root {
+    --primary-color: #000000;
+    --primary-hover: #333333;
+    --secondary-color: #64748b;
+    --background-color: #f8fafc;
+    --sidebar-bg: #f4f4f5;
+    --card-bg: #ffffff;
+    --text-main: #18181b;
+    --text-muted: #71717a;
+    --border-color: #e4e4e7;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --font-main: 'Inter', sans-serif;
+    --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+}
+
+@font-face {
+    font-family: 'Jameel Noori Nastaleeq';
+    src: local('Jameel Noori Nastaleeq'), local('Jameel Noori Nastaleeq Regular');
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    background-color: var(--background-color);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+}
+
+@font-face {
+    font-family: 'Al Qalam Quran Majeed';
+    src: local('Al Qalam Quran Majeed');
+}
+
+.urdu-text {
+    font-family: var(--font-urdu);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.4;
+    font-size: 1.25em;
+}
+
+.arabic-text {
+    font-family: 'Al Qalam Quran Majeed', 'Noto Naskh Arabic', serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+    font-size: 1.35em;
+}
+
+.english-text {
+    text-align: left;
+    direction: ltr;
+}
+
+/* Ensure overlines are visible and not clipped */
+span[style*="text-decoration:overline"],
+span[style*="text-decoration: overline"] {
+    text-decoration: overline !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: 1px;
+    /* Reduced gap */
+    padding-top: 1px;
+    /* Reduced padding */
+}
+
+.q-content {
+    flex: 1;
+    overflow: visible !important;
+    /* Prevent clipping of overlines */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 200px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: none;
+    overflow: hidden;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.logo h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    opacity: 1;
+}
+
+.nav-item {
+    height: 44px;
+    padding: 0 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.nav-item i,
+.nav-item span:first-child {
+    font-size: 1.25rem;
+    min-width: 24px;
+    text-align: center;
+}
+
+.nav-item span:last-child {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #e4e4e7;
+    color: var(--text-main);
+}
+
+/* Main Content */
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    /* Reduced from 30px */
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-content.active {
+    display: block !important;
+}
+
+.header {
+    margin-bottom: 20px;
+    /* Reduced from 30px */
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    /* Reduced from 20px */
+}
+
+.header h1 {
+    margin: 0 0 5px 0;
+    font-size: 1.8rem;
+}
+
+.header p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* Settings Sections */
+/* Settings Sections - Professional Card Design */
+.settings-section {
+    border: 1px solid #e2e8f0;
+    padding: 35px;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.03), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* Colorful Top Accent */
+.settings-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706);
+}
+
+.settings-section h3 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--primary-color);
+    border: 3px solid var(--primary-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+    color: var(--text-main);
+}
+
+/* Lists */
+.list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.list-group li {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+    background: #fafafa;
+}
+
+.list-group li:last-child {
+    border-bottom: none;
+}
+
+/* Urdu */
+.urdu-text {
+    font-family: var(--font-urdu);
+    direction: rtl;
+}
+
+/* Question Items */
+.question-item {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.wysiwyg-editor img,
+.paper-question img,
+.q-content img {
+    max-width: 250px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 4px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Print */
+@media print {
+    @page {
+        size: A4;
+        margin: 1.5cm;
+    }
+
+    body {
+        height: auto;
+        overflow: visible;
+        background: white;
+    }
+
+    .app-container {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .sidebar,
+    .header,
+    .no-print,
+    .btn-primary,
+    .btn-secondary,
+    button,
+    .paper-actions,
+    .nav-links {
+        display: none !important;
+    }
+
+    .content {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto;
+        overflow: visible !important;
+        background: white;
+        position: relative;
+    }
+
+    .paper-output {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .paper-section h3 {
+        border-bottom: 2px solid #000 !important;
+    }
+
+    /* Rich Text Input Styles */
+    .rich-input-preview {
+        width: 100%;
+        padding: 10px;
+        padding-right: 40px;
+        /* Space for math button */
+        font-family: 'Inter', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', sans-serif;
+        font-size: 1.3rem;
+        line-height: 1.6;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background: #fafafa;
+        color: var(--text-main);
+        min-height: 50px;
+        /* Match typical textarea height */
+        cursor: text;
+        white-space: pre-wrap;
+        /* Preserve newlines */
+        display: none;
+        /* Hidden by default */
+    }
+
+    /* Specific adjustments for options preview */
+    .option-row .rich-input-preview {
+        font-size: 1.1rem;
+        padding: 8px;
+        padding-right: 35px;
+    }
+
+    .rich-input-preview:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+
+    /* When preview is active, hide textarea */
+    .rich-mode-active textarea {
+        display: none;
+    }
+
+    .rich-mode-active .rich-input-preview {
+        display: block;
+    }
+}
+
+/* MathLive UI Cleanup */
+math-field::part(menu-toggle) {
+    display: none;
+}
+
+math-field::part(virtual-keyboard-toggle) {
+    display: none;
+}
+
+math-field {
+    border: none;
+    background: transparent;
+    padding: 0 2px;
+}
+
+/* Question List Styles */
+.questions-table-header {
+    display: flex;
+    background: #f4f4f5;
+    padding: 8px 15px;
+    border: 2px solid #000;
+    border-bottom: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #000;
+    align-items: center;
+}
+
+.question-item {
+    display: flex;
+    align-items: center;
+    border: 2px solid #000;
+    margin-bottom: -2px;
+    background: white;
+    padding: 10px 15px;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.q-sr-no {
+    width: 35px;
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.q-content {
+    flex: 1;
+    overflow: visible;
+}
+
+.q-actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    width: 140px;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: background 0.2s, transform 0.1s;
+    width: 24px;
+    height: 24px;
+}
+
+.btn-icon:hover {
+    background: #f4f4f5;
+    transform: scale(1.1);
+}
+
+.btn-icon:active {
+    transform: scale(0.95);
+}
+
+/* Settings Navigation Styling */
+.settings-nav {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    overflow-x: auto;
+}
+
+.settings-nav button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #64748b;
+    background: #f8fafc;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Icons for buttons (pseudo-elements) */
+.settings-nav button[data-target="admin-info-section"]::before {
+    content: "👤";
+}
+
+.settings-nav button[data-target="manage-classes-section"]::before {
+    content: "🏫";
+}
+
+.settings-nav button[data-target="manage-subjects-section"]::before {
+    content: "📚";
+}
+
+.settings-nav button[data-target="manage-qtypes-section"]::before {
+    content: "⚡";
+}
+
+.settings-nav button:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    color: #0f172a;
+}
+
+.settings-nav button.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+/* Distinct colors for active states */
+.settings-nav button[data-target="admin-info-section"].active {
+    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+    /* Warm Amber */
+    box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.3);
+}
+
+.settings-nav button[data-target="manage-classes-section"].active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    /* Emerald */
+    box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.3);
+}
+
+.settings-nav button[data-target="manage-subjects-section"].active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    /* Amber */
+    box-shadow: 0 10px 15px -3px rgba(217, 119, 6, 0.3);
+}
+
+.settings-nav button[data-target="manage-qtypes-section"].active {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    /* Pink */
+    box-shadow: 0 10px 15px -3px rgba(219, 39, 119, 0.3);
+}
+
+/* Tab Content Animation */
+.settings-section {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Toolbar for Preview Editor */
+#preview-rich-toolbar {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    padding: 6px;
+    display: none;
+    flex-wrap: nowrap;
+    gap: 4px;
+    z-index: 5000;
+    align-items: center;
+    pointer-events: auto;
+}
+
+#preview-rich-toolbar .toolbar-btn {
+    padding: 5px 8px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    transition: all 0.2s;
+}
+
+#preview-rich-toolbar .toolbar-btn:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #000;
+}
+
+#preview-rich-toolbar .toolbar-btn.active {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+#preview-rich-toolbar select {
+    padding: 4px;
+    font-size: 0.8rem;
+    height: 32px;
+    width: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.editable-field[contenteditable="true"] {
+    position: relative;
+    transition: background 0.2s ease;
+}
+
+/* Make all text in paper preview bold as requested */
+.paper-output .editable-field {
+    font-weight: bold !important;
+}
+
+/* Ensure table cells in paper output are bold (helps with MCQ labels outside spans) */
+.paper-output td {
+    font-weight: bold;
+}

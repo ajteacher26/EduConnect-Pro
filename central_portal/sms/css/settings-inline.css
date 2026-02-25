@@ -1,0 +1,433 @@
+﻿/* Settings Module Styles - Compact Layout */
+.settings-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Horizontal Button Row - Compact */
+.settings-buttons-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.3rem;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+}
+
+.settings-tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.settings-tab-btn ion-icon {
+    font-size: 1.1rem;
+}
+
+.settings-tab-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.settings-tab-btn.active {
+    background: var(--primary-gradient);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.4);
+}
+
+/* Content Area - Extended for better vertical visibility */
+.settings-content-area {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    box-shadow: var(--shadow-premium);
+    min-height: calc(100vh - 180px);
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+}
+
+.settings-section h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.settings-section h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0.5rem 0 0.3rem 0;
+}
+
+/* Settings Form - Compact */
+.settings-form {
+    background: var(--bg-body);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    margin-top: 0.75rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.form-group {
+    margin-bottom: 0.75rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-group.horizontal-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.form-group.horizontal-group label {
+    flex: 0 0 140px;
+    margin-bottom: 0;
+}
+
+.form-group.horizontal-group .form-control {
+    flex: 1;
+}
+
+.settings-form .form-control {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.settings-form textarea.form-control {
+    min-height: 60px;
+}
+
+/* Data List - Compact */
+.data-list {
+    margin-bottom: 1rem;
+}
+
+.list-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 0.3rem;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-body);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.list-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info strong {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.item-details {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+}
+
+.item-details code {
+    background: white;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-color);
+}
+
+/* Role Badge - Compact */
+.role-badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.role-badge.admin {
+    background: #eef2ff;
+    color: var(--primary-color);
+}
+
+.role-badge.client {
+    background: #f0fdf4;
+    color: var(--success-color);
+}
+
+/* Subject Tags - Compact */
+.subject-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+}
+
+.subject-tag {
+    padding: 0.25rem 0.6rem;
+    background: white;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+/* No Data Message */
+.no-data {
+    text-align: center;
+    padding: 1rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Warning Message */
+.warning-message {
+    background: #fef2f2;
+    color: var(--danger-color);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #fecaca;
+    font-size: 0.85rem;
+}
+
+/* Logo Upload Styles - Compact */
+.logo-upload-container {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.logo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.logo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-preview ion-icon {
+    font-size: 2rem;
+    color: var(--text-light);
+}
+
+.logo-upload-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-upload-actions .btn {
+    min-width: 150px;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Buttons - Compact */
+.settings-form .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.settings-form .btn ion-icon {
+    font-size: 1rem;
+}
+
+.icon-btn {
+    padding: 0.4rem;
+}
+
+.icon-btn ion-icon {
+    font-size: 1.1rem;
+}
+
+/* Animation */
+.class-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Classes Selection Grid */
+.classes-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: #f8fafc;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.grid-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.grid-item:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-body);
+}
+
+.grid-item.selected {
+    background: var(--primary-gradient);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.grid-item input {
+    display: none;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Teachers Table Styles */
+.teachers-table {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: white;
+}
+
+.teachers-table-header {
+    display: grid;
+    grid-template-columns: 60px 1fr 120px;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--primary-gradient);
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.teachers-table-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 120px;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.2s ease;
+}
+
+.teachers-table-row:last-child {
+    border-bottom: none;
+}
+
+.teachers-table-row:hover {
+    background: var(--bg-body);
+}
+
+.col-sr {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.col-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.col-name strong {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.col-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.col-actions .icon-btn {
+    padding: 0.4rem;
+}

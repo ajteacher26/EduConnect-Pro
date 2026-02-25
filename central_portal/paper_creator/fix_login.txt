@@ -1,0 +1,14 @@
+<!-- Quick Fix for Login Issue -->
+<!-- Open your browser console (F12) and paste this command: -->
+
+localStorage.setItem('paper_creator_users', JSON.stringify({
+  "admin": {
+    "password": "admin123",
+    "role": "admin",
+    "fullName": "Main Administrator",
+    "createdAt": new Date().toISOString(),
+    "lastLogin": null
+  }
+}));
+
+<!-- Then refresh the page and try logging in again with admin/admin123 -->
